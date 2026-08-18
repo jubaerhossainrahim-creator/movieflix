@@ -58,7 +58,7 @@ main{max-width:var(--max);margin:auto;padding:0 4vw 80px}.section{margin-top:42p
 const FALLBACK="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=700&q=80";
 
 const movies=[
-{id:1,title:"Dune: Part Two",year:2024,genre:"Sci-Fi",type:"English",provider:"Warner",rating:"8.7",duration:"2h 46m",poster:"https://image.tmdb.org/t/p/w500/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg",backdrop:"https://image.tmdb.org/t/p/original/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg",video:"https://storage.googleapis.com/coverr-main/mp4/Mt_Baker.mp4",trailer:"https://storage.googleapis.com/coverr-main/mp4/Mt_Baker.mp4",description:"Paul Atreides unites with Chani and the Fremen while seeking revenge against the conspirators who destroyed his family.",cast:"Timothée Chalamet, Zendaya, Rebecca Ferguson",director:"Denis Villeneuve",featured:true},
+{id:1,title:"Dune: Part Two",year:2024,genre:"Sci-Fi",type:"English",provider:"Warner",rating:"8.7",duration:"2h 46m",poster:"https://image.tmdb.org/t/p/w500/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg",backdrop:"https://image.tmdb.org/t/p/original/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg",video:"https://watch-v2.autoembed.app/watch/movie.mp4",trailer:"https://storage.googleapis.com/coverr-main/mp4/Mt_Baker.mp4",description:"Paul Atreides unites with Chani and the Fremen while seeking revenge against the conspirators who destroyed his family.",cast:"Timothée Chalamet, Zendaya, Rebecca Ferguson",director:"Denis Villeneuve",featured:true},
 {id:2,title:"Oppenheimer",year:2023,genre:"Drama",type:"English",provider:"Universal",rating:"8.6",duration:"3h 0m",poster:"https://image.tmdb.org/t/p/w500/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg",backdrop:"https://image.tmdb.org/t/p/original/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg",video:"https://storage.googleapis.com/coverr-main/mp4/Mt_Baker.mp4",description:"The story of American scientist J. Robert Oppenheimer and his role in the development of the atomic bomb.",cast:"Cillian Murphy, Emily Blunt, Matt Damon",director:"Christopher Nolan",featured:true},
 {id:3,title:"Spider-Man: Across the Spider-Verse",year:2023,genre:"Animation",type:"English",provider:"Sony",rating:"8.6",duration:"2h 20m",poster:"https://image.tmdb.org/t/p/w500/8Vt6mWEReuy4Of61Lnj5Xj704m8.jpg",backdrop:"https://image.tmdb.org/t/p/original/8Vt6mWEReuy4Of61Lnj5Xj704m8.jpg",video:"https://storage.googleapis.com/coverr-main/mp4/Mt_Baker.mp4",description:"Miles Morales catapults across the multiverse and encounters a team of Spider-People charged with protecting existence.",cast:"Shameik Moore, Hailee Steinfeld",director:"Joaquim Dos Santos"},
 {id:4,title:"The Batman",year:2022,genre:"Action",type:"English",provider:"Warner",rating:"7.8",duration:"2h 56m",poster:"https://image.tmdb.org/t/p/w500/74xTEgt7R36Fpooo50r9T25onhq.jpg",backdrop:"https://image.tmdb.org/t/p/original/74xTEgt7R36Fpooo50r9T25onhq.jpg",video:"https://storage.googleapis.com/coverr-main/mp4/Mt_Baker.mp4",description:"Batman ventures into Gotham City's underworld when a sadistic killer leaves cryptic clues.",cast:"Robert Pattinson, Zoë Kravitz",director:"Matt Reeves"},
@@ -154,6 +154,10 @@ function loadMovieSource(m,quality="auto"){let src=m.qualitySources?.[quality]||
 function openPlayer(id){
  currentMovie=movies.find(m=>m.id===id);if(!currentMovie)return;
  $("#watchTitle").textContent=currentMovie.title;$("#watchMeta").textContent=`${currentMovie.year} · ${currentMovie.genre} · ${currentMovie.provider||"MovieFlix"} · ★ ${currentMovie.rating}`;
+   
+   video.src = currentMovie.videoUrl;
+video.load();
+   
  $("#watch").classList.add("open");document.body.style.overflow="hidden";video.pause();video.currentTime=0;video.playbackRate=1;video.volume=.85;$("#volume").value=.85;
  loadMovieSource(currentMovie);addSubtitleTracks(currentMovie);updateIcons();video.play().catch(()=>toast("Press Play to start the video."));showControls()
 }
