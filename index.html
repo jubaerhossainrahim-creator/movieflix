@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#070707">
 <meta name="description" content="MovieFlix premium movie streaming frontend">
-<title>MovieFlix — Premium Movie Streaming UI</title>
+<title>MovieFlix — Premium Streaming</title>
+
 <script src="https://unpkg.com/lucide@latest"></script>
 
 <style>
@@ -21,7 +22,11 @@
 }
 
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+
+html{
+  scroll-behavior:smooth
+}
+
 body{
   margin:0;
   background:var(--bg);
@@ -29,11 +34,13 @@ body{
   font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
   overflow-x:hidden
 }
+
 button,input{font:inherit}
 button{cursor:pointer}
 a{color:inherit;text-decoration:none}
 
 /* HEADER */
+
 .header{
   position:fixed;
   z-index:50;
@@ -48,30 +55,40 @@ a{color:inherit;text-decoration:none}
   background:linear-gradient(180deg,rgba(0,0,0,.94),transparent);
   transition:.3s
 }
+
 .header.scrolled{
   background:rgba(7,7,7,.95);
   backdrop-filter:blur(16px);
   border-bottom:1px solid var(--line)
 }
+
 .logo{
   font-size:26px;
   font-weight:900;
   letter-spacing:-1.5px
 }
+
 .logo span{color:var(--accent)}
+
 .nav{
   display:flex;
   gap:22px;
   color:#ccc;
   font-size:14px
 }
-.nav a:hover,.nav a.active{color:#fff}
+
+.nav a:hover,
+.nav a.active{
+  color:#fff
+}
+
 .head-right{
   margin-left:auto;
   display:flex;
   align-items:center;
   gap:8px
 }
+
 .icon-btn{
   width:40px;
   height:40px;
@@ -82,7 +99,11 @@ a{color:inherit;text-decoration:none}
   display:grid;
   place-items:center
 }
-.icon-btn:hover{background:#ffffff15}
+
+.icon-btn:hover{
+  background:#ffffff15
+}
+
 .avatar{
   width:34px;
   height:34px;
@@ -91,11 +112,13 @@ a{color:inherit;text-decoration:none}
 }
 
 /* SEARCH */
+
 .search-wrap{
   position:relative;
   display:flex;
   align-items:center
 }
+
 .search-box{
   width:0;
   opacity:0;
@@ -109,10 +132,12 @@ a{color:inherit;text-decoration:none}
   height:42px;
   padding:0 14px
 }
+
 .search-wrap.open .search-box{
   width:280px;
   opacity:1
 }
+
 .search-box input{
   width:100%;
   background:none;
@@ -121,6 +146,7 @@ a{color:inherit;text-decoration:none}
   color:#fff;
   padding:0 8px
 }
+
 .search-results{
   position:absolute;
   right:0;
@@ -135,20 +161,29 @@ a{color:inherit;text-decoration:none}
   display:none;
   box-shadow:0 20px 60px #000
 }
-.search-results.show{display:block}
+
+.search-results.show{
+  display:block
+}
+
 .result{
   display:flex;
   gap:10px;
   padding:8px;
   border-radius:10px
 }
-.result:hover{background:#1b1b1b}
+
+.result:hover{
+  background:#1b1b1b
+}
+
 .result img{
   width:42px;
   height:60px;
   object-fit:cover;
   border-radius:6px
 }
+
 .result small{
   display:block;
   color:var(--muted);
@@ -156,12 +191,14 @@ a{color:inherit;text-decoration:none}
 }
 
 /* HERO */
+
 .hero{
   height:92vh;
   min-height:620px;
   position:relative;
   overflow:hidden
 }
+
 .hero-bg{
   position:absolute;
   inset:0;
@@ -170,14 +207,30 @@ a{color:inherit;text-decoration:none}
   transition:opacity .5s,transform 8s;
   transform:scale(1.02)
 }
-.hero-bg.playing{transform:scale(1.07)}
+
+.hero-bg.playing{
+  transform:scale(1.07)
+}
+
 .hero-overlay{
   position:absolute;
   inset:0;
   background:
-    linear-gradient(90deg,#070707 0%,rgba(7,7,7,.84) 25%,rgba(7,7,7,.2) 65%,rgba(7,7,7,.7)),
-    linear-gradient(0deg,#070707 1%,transparent 38%,rgba(0,0,0,.25))
+    linear-gradient(
+      90deg,
+      #070707 0%,
+      rgba(7,7,7,.84) 25%,
+      rgba(7,7,7,.2) 65%,
+      rgba(7,7,7,.7)
+    ),
+    linear-gradient(
+      0deg,
+      #070707 1%,
+      transparent 38%,
+      rgba(0,0,0,.25)
+    )
 }
+
 .hero-content{
   position:relative;
   z-index:2;
@@ -188,7 +241,11 @@ a{color:inherit;text-decoration:none}
   display:flex;
   align-items:center
 }
-.hero-copy{max-width:640px}
+
+.hero-copy{
+  max-width:640px
+}
+
 .eyebrow{
   display:flex;
   align-items:center;
@@ -199,23 +256,27 @@ a{color:inherit;text-decoration:none}
   letter-spacing:2px;
   margin-bottom:16px
 }
+
 .dot{
   width:7px;
   height:7px;
   background:var(--accent);
   border-radius:50%
 }
+
 .hero h1{
   font-size:clamp(48px,7vw,92px);
   line-height:.9;
   letter-spacing:-4px;
   margin:0 0 22px
 }
+
 .hero p{
   color:#d0d0d0;
   line-height:1.7;
   font-size:15px
 }
+
 .meta{
   display:flex;
   gap:15px;
@@ -223,21 +284,25 @@ a{color:inherit;text-decoration:none}
   flex-wrap:wrap;
   margin:18px 0
 }
+
 .badge{
   padding:5px 9px;
   border:1px solid #ffffff40;
   border-radius:5px;
   font-size:12px
 }
+
 .rating{
   color:#f7c948;
   font-weight:800
 }
+
 .actions{
   display:flex;
   gap:10px;
   margin-top:25px
 }
+
 .btn{
   border:0;
   border-radius:7px;
@@ -248,18 +313,22 @@ a{color:inherit;text-decoration:none}
   font-weight:800;
   transition:.2s
 }
+
 .btn:hover{
   transform:translateY(-1px);
   filter:brightness(1.08)
 }
+
 .btn-primary{
   background:#fff;
   color:#000
 }
+
 .btn-dark{
   background:#282828dd;
   color:#fff
 }
+
 .slider-dots{
   position:absolute;
   bottom:45px;
@@ -268,6 +337,7 @@ a{color:inherit;text-decoration:none}
   display:flex;
   gap:7px
 }
+
 .slider-dots button{
   width:26px;
   height:3px;
@@ -275,7 +345,11 @@ a{color:inherit;text-decoration:none}
   background:#555;
   padding:0
 }
-.slider-dots button.active{background:#fff}
+
+.slider-dots button.active{
+  background:#fff
+}
+
 .hero-trailer-label{
   position:absolute;
   right:4vw;
@@ -288,27 +362,38 @@ a{color:inherit;text-decoration:none}
 }
 
 /* MAIN */
+
 main{
   max-width:var(--max);
   margin:auto;
   padding:0 4vw 80px
 }
-.section{margin-top:42px}
+
+.section{
+  margin-top:42px
+}
+
 .section-head{
   display:flex;
   justify-content:space-between;
   align-items:center;
   margin-bottom:16px
 }
+
 .section h2{
   font-size:20px;
   margin:0
 }
+
 .see-all{
   color:#aaa;
   font-size:13px
 }
-.row-wrap{position:relative}
+
+.row-wrap{
+  position:relative
+}
+
 .movie-row{
   display:flex;
   gap:13px;
@@ -316,7 +401,11 @@ main{
   padding:2px 0 16px;
   scrollbar-width:none
 }
-.movie-row::-webkit-scrollbar{display:none}
+
+.movie-row::-webkit-scrollbar{
+  display:none
+}
+
 .row-arrow{
   position:absolute;
   z-index:5;
@@ -332,22 +421,29 @@ main{
   opacity:0;
   transition:.2s
 }
-.row-wrap:hover .row-arrow{opacity:1}
+
+.row-wrap:hover .row-arrow{
+  opacity:1
+}
+
 .row-arrow.left{
   left:-8px;
   border-radius:0 8px 8px 0
 }
+
 .row-arrow.right{
   right:-8px;
   border-radius:8px 0 0 8px
 }
 
 /* CARDS */
+
 .card{
   flex:0 0 180px;
   position:relative;
   cursor:pointer
 }
+
 .poster{
   width:180px;
   height:270px;
@@ -357,7 +453,11 @@ main{
   background:#181818;
   transition:.25s
 }
-.card:hover .poster{transform:scale(1.015)}
+
+.card:hover .poster{
+  transform:scale(1.015)
+}
+
 .card:after{
   content:"";
   position:absolute;
@@ -368,8 +468,15 @@ main{
   opacity:0;
   transition:.2s
 }
-.card:hover:after{opacity:1}
-.card-info{padding:9px 2px 0}
+
+.card:hover:after{
+  opacity:1
+}
+
+.card-info{
+  padding:9px 2px 0
+}
+
 .card-title{
   font-size:13px;
   font-weight:750;
@@ -377,11 +484,13 @@ main{
   overflow:hidden;
   text-overflow:ellipsis
 }
+
 .card-sub{
   font-size:11px;
   color:#8e8e8e;
   margin-top:5px
 }
+
 .card-rating{
   position:absolute;
   right:8px;
@@ -393,6 +502,7 @@ main{
   font-weight:800;
   z-index:2
 }
+
 .play-hover{
   position:absolute;
   z-index:4;
@@ -409,18 +519,21 @@ main{
   opacity:0;
   transition:.2s
 }
+
 .card:hover .play-hover{
   opacity:1;
   transform:translate(-50%,-50%) scale(1)
 }
 
 /* GENRES */
+
 .chips{
   display:flex;
   gap:9px;
   overflow:auto;
   scrollbar-width:none
 }
+
 .chip{
   white-space:nowrap;
   border:1px solid var(--line);
@@ -430,13 +543,16 @@ main{
   padding:9px 14px;
   font-size:12px
 }
-.chip:hover,.chip.active{
+
+.chip:hover,
+.chip.active{
   color:#fff;
   border-color:#555;
   background:#1b1b1b
 }
 
-/* DETAILS */
+/* DETAIL */
+
 .modal{
   position:fixed;
   inset:0;
@@ -446,7 +562,11 @@ main{
   display:none;
   overflow:auto
 }
-.modal.open{display:block}
+
+.modal.open{
+  display:block
+}
+
 .detail{
   max-width:1100px;
   margin:6vh auto;
@@ -456,12 +576,14 @@ main{
   overflow:hidden;
   box-shadow:0 30px 100px #000
 }
+
 .detail-hero{
   height:480px;
   position:relative;
   background-size:cover;
   background-position:center
 }
+
 .detail-hero:after{
   content:"";
   position:absolute;
@@ -470,6 +592,7 @@ main{
     linear-gradient(0deg,#111 2%,transparent 55%),
     linear-gradient(90deg,#000b,transparent)
 }
+
 .close{
   position:absolute;
   right:18px;
@@ -484,6 +607,7 @@ main{
   display:grid;
   place-items:center
 }
+
 .detail-copy{
   position:absolute;
   z-index:2;
@@ -491,30 +615,38 @@ main{
   bottom:35px;
   max-width:650px
 }
+
 .detail-copy h2{
   font-size:44px;
   letter-spacing:-1.5px;
   margin:0 0 10px
 }
+
 .detail-body{
   padding:0 42px 42px;
   display:grid;
   grid-template-columns:1fr 280px;
   gap:30px
 }
+
 .detail-body p{
   color:#bcbcbc;
   line-height:1.8;
   font-size:14px
 }
+
 .facts{
   color:#aaa;
   font-size:12px;
   line-height:2
 }
-.facts b{color:#eee}
+
+.facts b{
+  color:#eee
+}
 
 /* WATCH */
+
 .watch{
   position:fixed;
   inset:0;
@@ -523,7 +655,11 @@ main{
   display:none;
   flex-direction:column
 }
-.watch.open{display:flex}
+
+.watch.open{
+  display:flex
+}
+
 .watch-top{
   height:62px;
   display:flex;
@@ -531,29 +667,201 @@ main{
   gap:12px;
   padding:0 22px;
   background:linear-gradient(#080808,#000);
-  flex-shrink:0;
-  z-index:5
+  flex-shrink:0
 }
-.watch-title{font-weight:800}
+
+.watch-title{
+  font-weight:800
+}
+
 .watch-meta{
   color:#777;
   font-size:12px
 }
-.watch-spacer{margin-left:auto}
+
+.watch-spacer{
+  margin-left:auto
+}
+
 .player-stage{
   flex:1;
   min-height:0;
   position:relative;
+  display:grid;
+  place-items:center;
   background:#000
 }
-#autoEmbedPlayer{
-  position:absolute;
-  inset:0;
+
+video{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  background:#000
+}
+
+.embed-frame{
   width:100%;
   height:100%;
   border:0;
   background:#000
 }
+
+.player-placeholder{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  color:#777;
+  background:#000;
+  z-index:2
+}
+
+.player-placeholder.hidden{
+  display:none
+}
+
+.player-placeholder strong{
+  color:#fff;
+  font-size:18px
+}
+
+.player-placeholder span{
+  font-size:12px
+}
+
+/* VIDEO CONTROLS */
+
+.player-overlay{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  background:linear-gradient(0deg,#000c,transparent 28%,transparent 70%,#0006);
+  opacity:1;
+  transition:.25s
+}
+
+.player-overlay.hide{
+  opacity:0
+}
+
+.center-controls{
+  display:flex;
+  gap:16px;
+  align-items:center;
+  justify-content:center;
+  margin:auto
+}
+
+.round-control{
+  width:52px;
+  height:52px;
+  border:0;
+  border-radius:50%;
+  background:#141414cc;
+  color:#fff;
+  display:grid;
+  place-items:center;
+  pointer-events:auto
+}
+
+.round-control.big{
+  width:68px;
+  height:68px;
+  background:#fff;
+  color:#000
+}
+
+.bottom-controls{
+  padding:0 24px 18px;
+  pointer-events:auto
+}
+
+.progress{
+  width:100%;
+  accent-color:#fff;
+  height:4px;
+  cursor:pointer
+}
+
+.controls-line{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-top:7px
+}
+
+.control-btn{
+  width:36px;
+  height:36px;
+  border:0;
+  background:transparent;
+  color:#fff;
+  display:grid;
+  place-items:center;
+  border-radius:6px
+}
+
+.control-btn:hover{
+  background:#ffffff1f
+}
+
+.time{
+  font-size:11px;
+  color:#ddd;
+  min-width:90px
+}
+
+.volume{
+  width:80px;
+  accent-color:#fff
+}
+
+/* MENU */
+
+.menu-holder{
+  position:relative
+}
+
+.menu-pop{
+  position:absolute;
+  bottom:42px;
+  right:0;
+  background:#171717;
+  border:1px solid #333;
+  border-radius:9px;
+  padding:6px;
+  min-width:140px;
+  display:none;
+  z-index:20
+}
+
+.menu-pop.show{
+  display:block
+}
+
+.menu-pop button{
+  display:block;
+  width:100%;
+  padding:8px 10px;
+  text-align:left;
+  border:0;
+  background:transparent;
+  color:#ddd;
+  border-radius:6px;
+  font-size:12px
+}
+
+.menu-pop button:hover{
+  background:#292929
+}
+
+/* TOAST */
 
 .toast{
   position:fixed;
@@ -571,72 +879,173 @@ main{
   transition:.25s;
   pointer-events:none
 }
+
 .toast.show{
   opacity:1;
   transform:translate(-50%,0)
 }
+
 .empty{
   padding:30px;
   text-align:center;
   color:#777
 }
 
+/* MOBILE */
+
 @media(max-width:900px){
-  .nav{display:none}
-  .header{padding:0 18px}
-  .search-wrap.open .search-box{width:220px}
-  .hero-content{padding:120px 22px 80px}
-  .hero h1{font-size:58px}
-  main{padding:0 18px 60px}
-  .card{flex-basis:145px}
+
+  .nav{
+    display:none
+  }
+
+  .header{
+    padding:0 18px
+  }
+
+  .search-wrap.open .search-box{
+    width:220px
+  }
+
+  .hero-content{
+    padding:120px 22px 80px
+  }
+
+  .hero h1{
+    font-size:58px
+  }
+
+  main{
+    padding:0 18px 60px
+  }
+
+  .card{
+    flex-basis:145px
+  }
+
   .poster{
     width:145px;
     height:218px
   }
-  .card:after{height:218px}
+
+  .card:after{
+    height:218px
+  }
+
   .detail{
     margin:0;
     border-radius:0;
     min-height:100vh
   }
-  .detail-hero{height:420px}
+
+  .detail-hero{
+    height:420px
+  }
+
   .detail-body{
     grid-template-columns:1fr;
     padding:0 24px 30px
   }
-  .detail-copy{left:24px}
-  .detail-copy h2{font-size:36px}
-  .watch-top{padding:0 10px}
+
+  .detail-copy{
+    left:24px
+  }
+
+  .detail-copy h2{
+    font-size:36px
+  }
+
+  .watch-top{
+    padding:0 10px
+  }
+
+  .volume{
+    display:none
+  }
 }
 
 @media(max-width:560px){
-  .logo{font-size:22px}
-  .avatar{display:none}
-  .search-wrap.open .search-box{width:190px}
+
+  .logo{
+    font-size:22px
+  }
+
+  .avatar{
+    display:none
+  }
+
+  .search-wrap.open .search-box{
+    width:190px
+  }
+
   .hero{
     height:78vh;
     min-height:560px
   }
+
   .hero h1{
     font-size:48px;
     letter-spacing:-2.5px
   }
-  .hero p{font-size:13px}
-  .actions .btn{padding:11px 14px}
-  .hero-trailer-label{display:none}
-  .slider-dots{right:18px}
-  .card{flex-basis:125px}
+
+  .hero p{
+    font-size:13px
+  }
+
+  .actions .btn{
+    padding:11px 14px
+  }
+
+  .hero-trailer-label{
+    display:none
+  }
+
+  .slider-dots{
+    right:18px
+  }
+
+  .card{
+    flex-basis:125px
+  }
+
   .poster{
     width:125px;
     height:188px
   }
-  .card:after{height:188px}
-  .section{margin-top:30px}
-  .detail-hero{height:360px}
-  .detail-copy h2{font-size:30px}
+
+  .card:after{
+    height:188px
+  }
+
+  .section{
+    margin-top:30px
+  }
+
+  .detail-hero{
+    height:360px
+  }
+
+  .detail-copy h2{
+    font-size:30px
+  }
+
   .detail-copy{
     left:18px;
     bottom:22px
+  }
+
+  .center-controls .round-control{
+    width:44px;
+    height:44px
+  }
+
+  .center-controls .round-control.big{
+    width:58px;
+    height:58px
+  }
+
+  .time{
+    min-width:72px
   }
 }
 </style>
@@ -646,85 +1055,88 @@ main{
 
 <header class="header" id="header">
 
-<a class="logo" href="#home">
-MOVIE<span>FLIX</span>
-</a>
+  <a class="logo" href="#home">
+    MOVIE<span>FLIX</span>
+  </a>
 
-<nav class="nav">
-<a class="active" href="#home">Home</a>
-<a href="#movies">Movies</a>
-<a href="#series">Series</a>
-<a href="#anime">Anime</a>
-<a href="#kdrama">K-Drama</a>
-<a href="#genres">Genres</a>
-</nav>
+  <nav class="nav">
+    <a class="active" href="#home">Home</a>
+    <a href="#movies">Movies</a>
+    <a href="#series">Series</a>
+    <a href="#anime">Anime</a>
+    <a href="#kdrama">K-Drama</a>
+    <a href="#genres">Genres</a>
+  </nav>
 
-<div class="head-right">
+  <div class="head-right">
 
-<div class="search-wrap" id="searchWrap">
+    <div class="search-wrap" id="searchWrap">
 
-<div class="search-box">
-<i data-lucide="search" width="17"></i>
-<input
-id="searchInput"
-placeholder="Search movies, series..."
-autocomplete="off">
-</div>
+      <div class="search-box">
+        <i data-lucide="search" width="17"></i>
+        <input
+          id="searchInput"
+          placeholder="Search movies, series..."
+          autocomplete="off"
+        >
+      </div>
 
-<button class="icon-btn" id="searchBtn">
-<i data-lucide="search"></i>
-</button>
+      <button class="icon-btn" id="searchBtn">
+        <i data-lucide="search"></i>
+      </button>
 
-<div class="search-results" id="searchResults"></div>
+      <div class="search-results" id="searchResults"></div>
 
-</div>
+    </div>
 
-<button class="icon-btn" id="bellBtn">
-<i data-lucide="bell"></i>
-</button>
+    <button class="icon-btn" id="bellBtn">
+      <i data-lucide="bell"></i>
+    </button>
 
-<img
-class="avatar"
-src="https://i.pravatar.cc/100?img=12"
-alt="Profile">
+    <img
+      class="avatar"
+      src="https://i.pravatar.cc/100?img=12"
+      alt="Profile"
+    >
 
-</div>
+  </div>
+
 </header>
 
 
 <section class="hero" id="home">
 
-<div class="hero-bg" id="heroBg"></div>
+  <div class="hero-bg" id="heroBg"></div>
 
-<div class="hero-overlay"></div>
+  <div class="hero-overlay"></div>
 
-<div class="hero-content">
-<div class="hero-copy" id="heroCopy"></div>
-</div>
+  <div class="hero-content">
+    <div class="hero-copy" id="heroCopy"></div>
+  </div>
 
-<div class="hero-trailer-label">
-<i data-lucide="radio" width="12"></i>
-Auto trailer preview
-</div>
+  <div class="hero-trailer-label">
+    <i data-lucide="radio" width="12"></i>
+    Premium preview
+  </div>
 
-<div class="slider-dots" id="sliderDots"></div>
+  <div class="slider-dots" id="sliderDots"></div>
 
 </section>
 
 
 <main id="movies">
 
-<section class="section" id="genres">
+  <section class="section" id="genres">
 
-<div class="section-head">
-<h2>Browse by genre</h2>
-</div>
+    <div class="section-head">
+      <h2>Browse by genre</h2>
+    </div>
 
-<div class="chips" id="genreChips"></div>
+    <div class="chips" id="genreChips"></div>
 
-</section>
+  </section>
 
-<div id="sections"></div>
+  <div id="sections"></div>
 
 </main>
 
@@ -733,92 +1145,208 @@ Auto trailer preview
 
 <div class="modal" id="detailModal">
 
-<div class="detail">
+  <div class="detail">
 
-<div class="detail-hero" id="detailHero">
+    <div class="detail-hero" id="detailHero">
 
-<button class="close" id="detailClose">
-<i data-lucide="x"></i>
-</button>
+      <button class="close" id="detailClose">
+        <i data-lucide="x"></i>
+      </button>
 
-<div class="detail-copy" id="detailCopy"></div>
+      <div class="detail-copy" id="detailCopy"></div>
+
+    </div>
+
+    <div class="detail-body">
+
+      <div>
+
+        <p id="detailDescription"></p>
+
+        <div class="actions">
+
+          <button class="btn btn-primary" id="detailPlay">
+            <i data-lucide="play"></i>
+            Watch now
+          </button>
+
+          <button class="btn btn-dark" id="detailList">
+            <i data-lucide="plus"></i>
+            My List
+          </button>
+
+        </div>
+
+      </div>
+
+      <div class="facts" id="detailFacts"></div>
+
+    </div>
+
+  </div>
 
 </div>
 
-<div class="detail-body">
 
-<div>
-
-<p id="detailDescription"></p>
-
-<div class="actions">
-
-<button class="btn btn-primary" id="detailPlay">
-<i data-lucide="play"></i>
-Watch now
-</button>
-
-<button class="btn btn-dark" id="detailList">
-<i data-lucide="plus"></i>
-My List
-</button>
-
-</div>
-
-</div>
-
-<div class="facts" id="detailFacts"></div>
-
-</div>
-
-</div>
-
-</div>
-
-
-<!-- WATCH SCREEN -->
+<!-- WATCH PLAYER -->
 
 <div class="watch" id="watch">
 
-<div class="watch-top">
+  <div class="watch-top">
 
-<button class="icon-btn" id="closeWatch">
-<i data-lucide="arrow-left"></i>
-</button>
+    <button class="icon-btn" id="closeWatch">
+      <i data-lucide="arrow-left"></i>
+    </button>
 
-<div>
+    <div>
 
-<div class="watch-title" id="watchTitle">
-MovieFlix
-</div>
+      <div class="watch-title" id="watchTitle">
+        MovieFlix
+      </div>
 
-<div class="watch-meta" id="watchMeta">
-AutoEmbed Player
-</div>
+      <div class="watch-meta" id="watchMeta">
+        Premium player
+      </div>
 
-</div>
+    </div>
 
-<div class="watch-spacer"></div>
+    <div class="watch-spacer"></div>
 
-<button class="icon-btn" id="watchInfo">
-<i data-lucide="info"></i>
-</button>
+    <button class="icon-btn" id="watchFullscreen">
+      <i data-lucide="maximize"></i>
+    </button>
 
-</div>
+  </div>
 
 
-<div class="player-stage" id="playerStage">
+  <div class="player-stage" id="playerStage">
 
-<iframe
-id="autoEmbedPlayer"
-src="about:blank"
-title="MovieFlix AutoEmbed Player"
-allow="autoplay; fullscreen; picture-in-picture"
-allowfullscreen
-referrerpolicy="origin">
-</iframe>
+    <video
+      id="video"
+      preload="metadata"
+      playsinline
+      crossorigin="anonymous"
+    ></video>
 
-</div>
+    <iframe
+      class="embed-frame"
+      id="embedFrame"
+      src="about:blank"
+      allow="autoplay; fullscreen; picture-in-picture"
+      allowfullscreen
+      frameborder="0"
+      style="display:none"
+    ></iframe>
+
+    <div class="player-placeholder" id="playerPlaceholder">
+
+      <strong>MovieFlix Player</strong>
+
+      <span id="playerMessage">
+        Add your authorized video source to play this movie.
+      </span>
+
+    </div>
+
+
+    <div
+      class="player-overlay"
+      id="playerOverlay"
+    >
+
+      <div></div>
+
+      <div class="center-controls">
+
+        <button class="round-control" id="back10">
+          <i data-lucide="rotate-ccw"></i>
+        </button>
+
+        <button
+          class="round-control big"
+          id="centerPlay"
+        >
+          <i data-lucide="play"></i>
+        </button>
+
+        <button class="round-control" id="forward10">
+          <i data-lucide="rotate-cw"></i>
+        </button>
+
+      </div>
+
+
+      <div class="bottom-controls">
+
+        <input
+          class="progress"
+          id="progress"
+          type="range"
+          min="0"
+          max="100"
+          value="0"
+        >
+
+        <div class="controls-line">
+
+          <button class="control-btn" id="playBtn">
+            <i data-lucide="play"></i>
+          </button>
+
+          <button class="control-btn" id="muteBtn">
+            <i data-lucide="volume-2"></i>
+          </button>
+
+          <input
+            class="volume"
+            id="volume"
+            type="range"
+            min="0"
+            max="1"
+            step=".01"
+            value=".85"
+          >
+
+          <span class="time" id="time">
+            0:00 / 0:00
+          </span>
+
+          <div style="margin-left:auto"></div>
+
+          <div class="menu-holder">
+
+            <button class="control-btn" id="speedBtn">
+              <i data-lucide="gauge"></i>
+            </button>
+
+            <div class="menu-pop" id="speedMenu">
+
+              <button data-speed=".5">0.5×</button>
+              <button data-speed=".75">0.75×</button>
+              <button data-speed="1">Normal</button>
+              <button data-speed="1.25">1.25×</button>
+              <button data-speed="1.5">1.5×</button>
+              <button data-speed="2">2×</button>
+
+            </div>
+
+          </div>
+
+
+          <button
+            class="control-btn"
+            id="fullscreenBtn"
+          >
+            <i data-lucide="maximize"></i>
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
 
 </div>
 
@@ -830,1245 +1358,1776 @@ referrerpolicy="origin">
 
 /* ==========================================================
    MOVIEFLIX
-   AutoEmbed + TMDB ID VERSION
+   ----------------------------------------------------------
+   IMPORTANT:
+   video = your own/licensed MP4 or HLS source
+   embed = your own/authorized iframe URL
+
+   Replace ONLY those URLs when you add your content.
    ========================================================== */
+
 
 const FALLBACK =
 "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=700&q=80";
 
 
-/*
-   IMPORTANT:
-
-   autoEmbedId = TMDB movie ID
-
-   For movies:
-   https://player.autoembed.app/embed/movie/ID
-
-   For TV:
-   https://player.autoembed.app/embed/tv/ID
-*/
-
+/* ==========================================================
+   MOVIES
+   ========================================================== */
 
 const movies = [
 
 {
- id:1,
- title:"Dune: Part Two",
- year:2024,
- genre:"Sci-Fi",
- type:"English",
- provider:"Warner",
- rating:"8.7",
- duration:"2h 46m",
- mediaType:"movie",
- autoEmbedId:"693134",
- poster:"https://image.tmdb.org/t/p/w500/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg",
- backdrop:"https://image.tmdb.org/t/p/original/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg",
- description:"Paul Atreides unites with Chani and the Fremen while seeking revenge against the conspirators who destroyed his family.",
- cast:"Timothée Chalamet, Zendaya, Rebecca Ferguson",
- director:"Denis Villeneuve",
- featured:true
+  id:1,
+  title:"Dune: Part Two",
+  year:2024,
+  genre:"Sci-Fi",
+  type:"English",
+  provider:"Warner",
+  rating:"8.7",
+  duration:"2h 46m",
+
+  poster:"https://image.tmdb.org/t/p/w500/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg",
+
+  backdrop:"https://image.tmdb.org/t/p/original/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg",
+
+  /* Put your authorized MP4/HLS URL here */
+  video:"",
+
+  /* Or put your authorized iframe URL here */
+  embed:"",
+
+  description:
+  "Paul Atreides unites with Chani and the Fremen while seeking revenge against the conspirators who destroyed his family.",
+
+  cast:"Timothée Chalamet, Zendaya, Rebecca Ferguson",
+  director:"Denis Villeneuve",
+
+  featured:true
 },
 
 {
- id:2,
- title:"Oppenheimer",
- year:2023,
- genre:"Drama",
- type:"English",
- provider:"Universal",
- rating:"8.6",
- duration:"3h 0m",
- mediaType:"movie",
- autoEmbedId:"872585",
- poster:"https://image.tmdb.org/t/p/w500/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg",
- backdrop:"https://image.tmdb.org/t/p/original/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg",
- description:"The story of American scientist J. Robert Oppenheimer and his role in the development of the atomic bomb.",
- cast:"Cillian Murphy, Emily Blunt, Matt Damon",
- director:"Christopher Nolan",
- featured:true
+  id:2,
+  title:"Oppenheimer",
+  year:2023,
+  genre:"Drama",
+  type:"English",
+  provider:"Universal",
+  rating:"8.6",
+  duration:"3h 0m",
+
+  poster:"https://image.tmdb.org/t/p/w500/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg",
+
+  backdrop:"https://image.tmdb.org/t/p/original/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg",
+
+  video:"",
+  embed:"",
+
+  description:
+  "The story of American scientist J. Robert Oppenheimer and his role in the development of the atomic bomb.",
+
+  cast:"Cillian Murphy, Emily Blunt, Matt Damon",
+  director:"Christopher Nolan",
+
+  featured:true
 },
 
 {
- id:3,
- title:"Spider-Man: Across the Spider-Verse",
- year:2023,
- genre:"Animation",
- type:"English",
- provider:"Sony",
- rating:"8.6",
- duration:"2h 20m",
- mediaType:"movie",
- autoEmbedId:"569094",
- poster:"https://image.tmdb.org/t/p/w500/8Vt6mWEReuy4Of61Lnj5Xj704m8.jpg",
- backdrop:"https://image.tmdb.org/t/p/original/8Vt6mWEReuy4Of61Lnj5Xj704m8.jpg",
- description:"Miles Morales catapults across the multiverse and encounters a team of Spider-People charged with protecting existence.",
- cast:"Shameik Moore, Hailee Steinfeld",
- director:"Joaquim Dos Santos"
+  id:3,
+  title:"Spider-Man: Across the Spider-Verse",
+  year:2023,
+  genre:"Animation",
+  type:"English",
+  provider:"Sony",
+  rating:"8.6",
+  duration:"2h 20m",
+
+  poster:"https://image.tmdb.org/t/p/w500/8Vt6mWEReuy4Of61Lnj5Xj704m8.jpg",
+
+  backdrop:"https://image.tmdb.org/t/p/original/8Vt6mWEReuy4Of61Lnj5Xj704m8.jpg",
+
+  video:"",
+  embed:"",
+
+  description:
+  "Miles Morales catapults across the multiverse and encounters a team of Spider-People charged with protecting existence.",
+
+  cast:"Shameik Moore, Hailee Steinfeld",
+  director:"Joaquim Dos Santos"
 },
 
 {
- id:4,
- title:"The Batman",
- year:2022,
- genre:"Action",
- type:"English",
- provider:"Warner",
- rating:"7.8",
- duration:"2h 56m",
- mediaType:"movie",
- autoEmbedId:"414906",
- poster:"https://image.tmdb.org/t/p/w500/74xTEgt7R36Fpooo50r9T25onhq.jpg",
- backdrop:"https://image.tmdb.org/t/p/original/74xTEgt7R36Fpooo50r9T25onhq.jpg",
- description:"Batman ventures into Gotham City's underworld when a sadistic killer leaves cryptic clues.",
- cast:"Robert Pattinson, Zoë Kravitz",
- director:"Matt Reeves"
+  id:4,
+  title:"The Batman",
+  year:2022,
+  genre:"Action",
+  type:"English",
+  provider:"Warner",
+  rating:"7.8",
+  duration:"2h 56m",
+
+  poster:"https://image.tmdb.org/t/p/w500/74xTEgt7R36Fpooo50r9T25onhq.jpg",
+
+  backdrop:"https://image.tmdb.org/t/p/original/74xTEgt7R36Fpooo50r9T25onhq.jpg",
+
+  video:"",
+  embed:"",
+
+  description:
+  "Batman ventures into Gotham City's underworld when a sadistic killer leaves cryptic clues.",
+
+  cast:"Robert Pattinson, Zoë Kravitz",
+  director:"Matt Reeves"
 },
 
 {
- id:5,
- title:"Avatar: The Way of Water",
- year:2022,
- genre:"Fantasy",
- type:"English",
- provider:"20th Century",
- rating:"7.6",
- duration:"3h 12m",
- mediaType:"movie",
- autoEmbedId:"76600",
- poster:"https://image.tmdb.org/t/p/w500/t6HIqrRAclMCA60NsSmeqe9RmNV.jpg",
- backdrop:"https://image.tmdb.org/t/p/original/t6HIqrRAclMCA60NsSmeqe9RmNV.jpg",
- description:"Jake Sully and Ney'tiri have formed a family and must leave home when an ancient threat resurfaces.",
- cast:"Sam Worthington, Zoe Saldana",
- director:"James Cameron"
+  id:5,
+  title:"Avatar: The Way of Water",
+  year:2022,
+  genre:"Fantasy",
+  type:"English",
+  provider:"20th Century",
+  rating:"7.6",
+  duration:"3h 12m",
+
+  poster:"https://image.tmdb.org/t/p/w500/t6HIqrRAclMCA60NsSmeqe9RmNV.jpg",
+
+  backdrop:"https://image.tmdb.org/t/p/original/t6HIqrRAclMCA60NsSmeqe9RmNV.jpg",
+
+  video:"",
+  embed:"",
+
+  description:
+  "Jake Sully and Ney'tiri have formed a family and must leave home when an ancient threat resurfaces.",
+
+  cast:"Sam Worthington, Zoe Saldana",
+  director:"James Cameron"
 },
 
 {
- id:6,
- title:"RRR",
- year:2022,
- genre:"Action",
- type:"Indian",
- provider:"ZEE5",
- rating:"7.9",
- duration:"3h 7m",
- mediaType:"movie",
- autoEmbedId:"579974",
- poster:"https://image.tmdb.org/t/p/w500/130H1oXd5zr2sJcQX3L5J1z0VjY.jpg",
- backdrop:"https://image.tmdb.org/t/p/original/130H1oXd5zr2sJcQX3L5J1z0VjY.jpg",
- description:"A fearless warrior and a revolutionary hero join forces in an explosive period adventure.",
- cast:"N. T. Rama Rao Jr., Ram Charan",
- director:"S. S. Rajamouli"
+  id:6,
+  title:"RRR",
+  year:2022,
+  genre:"Action",
+  type:"Indian",
+  provider:"ZEE5",
+  rating:"7.9",
+  duration:"3h 7m",
+
+  poster:"https://image.tmdb.org/t/p/w500/130H1oXd5zr2sJcQX3L5J1z0VjY.jpg",
+
+  backdrop:"https://image.tmdb.org/t/p/original/130H1oXd5zr2sJcQX3L5J1z0VjY.jpg",
+
+  video:"",
+  embed:"",
+
+  description:
+  "A fearless warrior and a revolutionary hero join forces in an explosive period adventure.",
+
+  cast:"N. T. Rama Rao Jr., Ram Charan",
+  director:"S. S. Rajamouli"
 },
 
 {
- id:7,
- title:"Jawan",
- year:2023,
- genre:"Action",
- type:"Indian",
- provider:"Netflix",
- rating:"7.0",
- duration:"2h 49m",
- mediaType:"movie",
- autoEmbedId:"872906",
- poster:"https://image.tmdb.org/t/p/w500/jFt1gS4Bg1S7tYQ0K4Zb0pT0KfQ.jpg",
- backdrop:"https://image.tmdb.org/t/p/original/jFt1gS4Bg1S7tYQ0K4Zb0pT0KfQ.jpg",
- description:"A high-octane action thriller following a man driven by a personal vendetta to rectify wrongs in society.",
- cast:"Shah Rukh Khan, Nayanthara",
- director:"Atlee"
+  id:7,
+  title:"Jawan",
+  year:2023,
+  genre:"Action",
+  type:"Indian",
+  provider:"Netflix",
+  rating:"7.0",
+  duration:"2h 49m",
+
+  poster:"https://image.tmdb.org/t/p/w500/jFt1gS4Bg1S7tYQ0K4Zb0pT0KfQ.jpg",
+
+  backdrop:"https://image.tmdb.org/t/p/original/jFt1gS4Bg1S7tYQ0K4Zb0pT0KfQ.jpg",
+
+  video:"",
+  embed:"",
+
+  description:
+  "A high-octane action thriller following a man driven by a personal vendetta to rectify wrongs in society.",
+
+  cast:"Shah Rukh Khan, Nayanthara",
+  director:"Atlee"
 },
 
 {
- id:8,
- title:"Parasite",
- year:2019,
- genre:"Thriller",
- type:"K-Drama",
- provider:"CJ ENM",
- rating:"8.5",
- duration:"2h 12m",
- mediaType:"movie",
- autoEmbedId:"496243",
- poster:"https://image.tmdb.org/t/p/w500/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg",
- backdrop:"https://image.tmdb.org/t/p/original/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg",
- description:"A struggling family slowly infiltrates the household of a wealthy family, with unexpected consequences.",
- cast:"Song Kang-ho, Lee Sun-kyun",
- director:"Bong Joon Ho"
+  id:8,
+  title:"Parasite",
+  year:2019,
+  genre:"Thriller",
+  type:"K-Drama",
+  provider:"CJ ENM",
+  rating:"8.5",
+  duration:"2h 12m",
+
+  poster:"https://image.tmdb.org/t/p/w500/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg",
+
+  backdrop:"https://image.tmdb.org/t/p/original/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg",
+
+  video:"",
+  embed:"",
+
+  description:
+  "A struggling family slowly infiltrates the household of a wealthy family, with unexpected consequences.",
+
+  cast:"Song Kang-ho, Lee Sun-kyun",
+  director:"Bong Joon Ho"
 },
 
 {
- id:9,
- title:"Train to Busan",
- year:2016,
- genre:"Horror",
- type:"K-Drama",
- provider:"Next Entertainment",
- rating:"7.6",
- duration:"1h 58m",
- mediaType:"movie",
- autoEmbedId:"396535",
- poster:"https://image.tmdb.org/t/p/w500/v8q7mW0G9k9z8Qv9qK7yYV7Qq3x.jpg",
- backdrop:"https://image.tmdb.org/t/p/original/v8q7mW0G9k9z8Qv9qK7yYV7Qq3x.jpg",
- description:"Passengers struggle to survive a zombie outbreak on a high-speed train to Busan.",
- cast:"Gong Yoo, Jung Yu-mi",
- director:"Yeon Sang-ho"
+  id:9,
+  title:"Train to Busan",
+  year:2016,
+  genre:"Horror",
+  type:"K-Drama",
+  provider:"Next Entertainment",
+  rating:"7.6",
+  duration:"1h 58m",
+
+  poster:"https://image.tmdb.org/t/p/w500/v8q7mW0G9k9z8Qv9qK7yYV7Qq3x.jpg",
+
+  backdrop:"https://image.tmdb.org/t/p/original/v8q7mW0G9k9z8Qv9qK7yYV7Qq3x.jpg",
+
+  video:"",
+  embed:"",
+
+  description:
+  "Passengers struggle to survive a zombie outbreak on a high-speed train to Busan.",
+
+  cast:"Gong Yoo, Jung Yu-mi",
+  director:"Yeon Sang-ho"
 },
 
 {
- id:10,
- title:"Your Name",
- year:2016,
- genre:"Anime",
- type:"Anime",
- provider:"Toho",
- rating:"8.4",
- duration:"1h 46m",
- mediaType:"movie",
- autoEmbedId:"372058",
- poster:"https://image.tmdb.org/t/p/w500/q719jXXEzOoYaps6babgKnONONX.jpg",
- backdrop:"https://image.tmdb.org/t/p/original/q719jXXEzOoYaps6babgKnONONX.jpg",
- description:"Two teenagers discover they are mysteriously swapping bodies and begin searching for one another.",
- cast:"Ryunosuke Kamiki, Mone Kamishiraishi",
- director:"Makoto Shinkai"
+  id:10,
+  title:"Your Name",
+  year:2016,
+  genre:"Anime",
+  type:"Anime",
+  provider:"Toho",
+  rating:"8.4",
+  duration:"1h 46m",
+
+  poster:"https://image.tmdb.org/t/p/w500/q719jXXEzOoYaps6babgKnONONX.jpg",
+
+  backdrop:"https://image.tmdb.org/t/p/original/q719jXXEzOoYaps6babgKnONONX.jpg",
+
+  video:"",
+  embed:"",
+
+  description:
+  "Two teenagers discover they are mysteriously swapping bodies and begin searching for one another.",
+
+  cast:"Ryunosuke Kamiki, Mone Kamishiraishi",
+  director:"Makoto Shinkai"
 },
 
 {
- id:11,
- title:"Demon Slayer: Mugen Train",
- year:2020,
- genre:"Anime",
- type:"Anime",
- provider:"Aniplex",
- rating:"8.2",
- duration:"1h 57m",
- mediaType:"movie",
- autoEmbedId:"635302",
- poster:"https://image.tmdb.org/t/p/w500/h8Rb9gBr48ODIwYUttZNYeMWeUU.jpg",
- backdrop:"https://image.tmdb.org/t/p/original/h8Rb9gBr48ODIwYUttZNYeMWeUU.jpg",
- description:"Tanjiro and his friends join the Flame Hashira aboard the Mugen Train.",
- cast:"Natsuki Hanae, Akari Kito",
- director:"Haruo Sotozaki"
+  id:11,
+  title:"Demon Slayer: Mugen Train",
+  year:2020,
+  genre:"Anime",
+  type:"Anime",
+  provider:"Aniplex",
+  rating:"8.2",
+  duration:"1h 57m",
+
+  poster:"https://image.tmdb.org/t/p/w500/h8Rb9gBr48ODIwYUttZNYeMWeUU.jpg",
+
+  backdrop:"https://image.tmdb.org/t/p/original/h8Rb9gBr48ODIwYUttZNYeMWeUU.jpg",
+
+  video:"",
+  embed:"",
+
+  description:
+  "Tanjiro and his friends join the Flame Hashira aboard the Mugen Train.",
+
+  cast:"Natsuki Hanae, Akari Kito",
+  director:"Haruo Sotozaki"
 },
 
 {
- id:12,
- title:"Hawa",
- year:2022,
- genre:"Drama",
- type:"Bangladesh",
- provider:"Bangladesh",
- rating:"8.0",
- duration:"2h 14m",
- mediaType:"movie",
- autoEmbedId:"911386",
- poster:"https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=80",
- backdrop:"https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1800&q=80",
- description:"A mysterious woman enters a fishing boat in the middle of the sea, changing the lives of the crew forever.",
- cast:"Chanchal Chowdhury, Nazifa Tushi",
- director:"Mejbaur Rahman Sumon"
+  id:12,
+  title:"Hawa",
+  year:2022,
+  genre:"Drama",
+  type:"Bangladesh",
+  provider:"Bangladesh",
+  rating:"8.0",
+  duration:"2h 14m",
+
+  poster:"https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=80",
+
+  backdrop:"https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1800&q=80",
+
+  video:"",
+  embed:"",
+
+  description:
+  "A mysterious woman enters a fishing boat in the middle of the sea, changing the lives of the crew forever.",
+
+  cast:"Chanchal Chowdhury, Nazifa Tushi",
+  director:"Mejbaur Rahman Sumon"
 },
 
 {
- id:13,
- title:"Extraction 2",
- year:2023,
- genre:"Action",
- type:"Netflix",
- provider:"Netflix",
- rating:"7.0",
- duration:"2h 2m",
- mediaType:"movie",
- autoEmbedId:"697843",
- poster:"https://image.tmdb.org/t/p/w500/7gKI9hpEMcZUQpNgKrkDzJpbnNS.jpg",
- backdrop:"https://image.tmdb.org/t/p/original/7gKI9hpEMcZUQpNgKrkDzJpbnNS.jpg",
- description:"Tyler Rake embarks on a dangerous mission to rescue a gangster's imprisoned family.",
- cast:"Chris Hemsworth, Golshifteh Farahani",
- director:"Sam Hargrave"
+  id:13,
+  title:"Extraction 2",
+  year:2023,
+  genre:"Action",
+  type:"Netflix",
+  provider:"Netflix",
+  rating:"7.0",
+  duration:"2h 2m",
+
+  poster:"https://image.tmdb.org/t/p/w500/7gKI9hpEMcZUQpNgKrkDzJpbnNS.jpg",
+
+  backdrop:"https://image.tmdb.org/t/p/original/7gKI9hpEMcZUQpNgKrkDzJpbnNS.jpg",
+
+  video:"",
+  embed:"",
+
+  description:
+  "Tyler Rake embarks on a dangerous mission to rescue a gangster's imprisoned family.",
+
+  cast:"Chris Hemsworth, Golshifteh Farahani",
+  director:"Sam Hargrave"
 },
 
 {
- id:14,
- title:"The Family Plan",
- year:2023,
- genre:"Comedy",
- type:"Apple TV+",
- provider:"Apple TV+",
- rating:"6.3",
- duration:"1h 58m",
- mediaType:"movie",
- autoEmbedId:"1125800",
- poster:"https://image.tmdb.org/t/p/w500/a6vF2g6gRjvF1w3F6p7tT7Q3YQq.jpg",
- backdrop:"https://image.tmdb.org/t/p/original/a6vF2g6gRjvF1w3F6p7tT7Q3YQq.jpg",
- description:"A former top assassin living a quiet suburban life is forced to take his family on the run.",
- cast:"Mark Wahlberg, Michelle Monaghan",
- director:"Simon Cellan Jones"
-},
+  id:14,
+  title:"The Family Plan",
+  year:2023,
+  genre:"Comedy",
+  type:"Apple TV+",
+  provider:"Apple TV+",
+  rating:"6.3",
+  duration:"1h 58m",
 
-/*
-   Reacher and The Glory are TV SERIES.
-   They therefore use the TV AutoEmbed route.
-*/
+  poster:"https://image.tmdb.org/t/p/w500/a6vF2g6gRjvF1w3F6p7tT7Q3YQq.jpg",
 
-{
- id:15,
- title:"Reacher",
- year:2024,
- genre:"Action",
- type:"Prime Video",
- provider:"Prime Video",
- rating:"8.1",
- duration:"Series",
- mediaType:"tv",
- autoEmbedId:"108978",
- poster:"https://image.tmdb.org/t/p/w500/eDnGQj5sJ7f0QKQ8yX1K6lZJ9bE.jpg",
- backdrop:"https://image.tmdb.org/t/p/original/eDnGQj5sJ7f0QKQ8yX1K6lZJ9bE.jpg",
- description:"Jack Reacher returns with a dangerous new case and uncovers a conspiracy.",
- cast:"Alan Ritchson",
- director:"Nick Santora"
+  backdrop:"https://image.tmdb.org/t/p/original/a6vF2g6gRjvF1w3F6p7tT7Q3YQq.jpg",
+
+  video:"",
+  embed:"",
+
+  description:
+  "A former top assassin living a quiet suburban life is forced to take his family on the run.",
+
+  cast:"Mark Wahlberg, Michelle Monaghan",
+  director:"Simon Cellan Jones"
 },
 
 {
- id:16,
- title:"The Glory",
- year:2022,
- genre:"Drama",
- type:"K-Drama",
- provider:"Netflix",
- rating:"8.1",
- duration:"16 Episodes",
- mediaType:"tv",
- autoEmbedId:"93405",
- poster:"https://image.tmdb.org/t/p/w500/t4qfL5xJwVQXq5xT2h1Q8Q8W7oP.jpg",
- backdrop:"https://image.tmdb.org/t/p/original/t4qfL5xJwVQXq5xT2h1Q8Q8W7oP.jpg",
- description:"Years after surviving severe school violence, a woman puts an elaborate revenge plan into motion.",
- cast:"Song Hye-kyo, Lee Do-hyun",
- director:"Ahn Gil-ho"
+  id:15,
+  title:"Reacher",
+  year:2024,
+  genre:"Action",
+  type:"Prime Video",
+  provider:"Prime Video",
+  rating:"8.1",
+  duration:"Series",
+
+  poster:"https://image.tmdb.org/t/p/w500/eDnGQj5sJ7f0QKQ8yX1K6lZJ9bE.jpg",
+
+  backdrop:"https://image.tmdb.org/t/p/original/eDnGQj5sJ7f0QKQ8yX1K6lZJ9bE.jpg",
+
+  video:"",
+  embed:"",
+
+  description:
+  "Jack Reacher returns with a dangerous new case and uncovers a conspiracy.",
+
+  cast:"Alan Ritchson",
+  director:"Nick Santora"
+},
+
+{
+  id:16,
+  title:"The Glory",
+  year:2022,
+  genre:"Drama",
+  type:"K-Drama",
+  provider:"Netflix",
+  rating:"8.1",
+  duration:"16 Episodes",
+
+  poster:"https://image.tmdb.org/t/p/w500/t4qfL5xJwVQXq5xT2h1Q8Q8W7oP.jpg",
+
+  backdrop:"https://image.tmdb.org/t/p/original/t4qfL5xJwVQXq5xT2h1Q8Q8W7oP.jpg",
+
+  video:"",
+  embed:"",
+
+  description:
+  "Years after surviving severe school violence, a woman puts an elaborate revenge plan into motion.",
+
+  cast:"Song Hye-kyo, Lee Do-hyun",
+  director:"Ahn Gil-ho"
 }
 
 ];
 
 
+/* ==========================================================
+   SECTIONS
+   ========================================================== */
+
 const sections = [
 
-["Latest Movies",m=>m.year>=2023],
+  ["Latest Movies",m => m.year >= 2023],
 
-["English Movies",m=>m.type==="English"],
+  ["English Movies",m => m.type === "English"],
 
-["Indian Movies",m=>m.type==="Indian"],
+  ["Indian Movies",m => m.type === "Indian"],
 
-["K-Drama",m=>m.type==="K-Drama"],
+  ["K-Drama",m => m.type === "K-Drama"],
 
-["Anime",m=>m.type==="Anime"],
+  ["Anime",m => m.type === "Anime"],
 
-["Bangladesh Movies",m=>m.type==="Bangladesh"],
+  ["Bangladesh Movies",m => m.type === "Bangladesh"],
 
-["Netflix",m=>m.provider==="Netflix"],
+  ["Netflix",m => m.provider === "Netflix"],
 
-["Apple TV+",m=>m.provider==="Apple TV+"],
+  ["Apple TV+",m => m.provider === "Apple TV+"],
 
-["Prime Video",m=>m.provider==="Prime Video"],
+  ["Prime Video",m => m.provider === "Prime Video"],
 
-["Action & Adventure",
-m=>["Action","Sci-Fi","Fantasy"].includes(m.genre)],
+  ["Action & Adventure",m =>
+    ["Action","Sci-Fi","Fantasy"].includes(m.genre)
+  ],
 
-["Top Rated",m=>+m.rating>=8]
+  ["Top Rated",m => +m.rating >= 8]
 
 ];
 
+
+/* ==========================================================
+   HELPERS
+   ========================================================== */
 
 const $ = s => document.querySelector(s);
 
 const $$ = s => [...document.querySelectorAll(s)];
 
 const esc = s =>
-String(s??"").replace(
-  /[&<>"']/g,
-  c=>({
+  String(s ?? "")
+  .replace(/[&<>"']/g,c => ({
     "&":"&amp;",
     "<":"&lt;",
     ">":"&gt;",
     '"':"&quot;",
     "'":"&#039;"
-  }[c])
-);
+  }[c]));
 
 
 const toast = msg => {
 
-let t=$("#toast");
+  const t = $("#toast");
 
-t.textContent=msg;
+  t.textContent = msg;
 
-t.classList.add("show");
+  t.classList.add("show");
 
-clearTimeout(t._t);
+  clearTimeout(t._t);
 
-t._t=setTimeout(
-()=>t.classList.remove("show"),
-2200
-);
-
-};
-
-
-const icons = () => {
-
-if(window.lucide){
-lucide.createIcons();
-}
+  t._t = setTimeout(
+    () => t.classList.remove("show"),
+    1800
+  );
 
 };
 
 
-let currentMovie=null;
+const icons = () => lucide.createIcons();
 
-let heroIndex=0;
+
+let currentMovie = null;
+
+let heroIndex = 0;
 
 let heroTimer;
 
+let hideTimer;
 
-/* CARD */
+
+/* ==========================================================
+   CARD
+   ========================================================== */
 
 function card(m){
 
-return `
-<article class="card" data-id="${m.id}">
+  return `
 
-<img
-class="poster"
-src="${m.poster}"
-alt="${esc(m.title)}"
-loading="lazy"
-onerror="this.src='${FALLBACK}'">
+  <article
+    class="card"
+    data-id="${m.id}"
+  >
 
-<span class="card-rating">
-★ ${m.rating}
-</span>
+    <img
+      class="poster"
+      src="${m.poster}"
+      alt="${esc(m.title)}"
+      loading="lazy"
+      onerror="this.src='${FALLBACK}'"
+    >
 
-<span class="play-hover">
-<i
-data-lucide="play"
-fill="currentColor"
-width="18">
-</i>
-</span>
+    <span class="card-rating">
+      ★ ${m.rating}
+    </span>
 
-<div class="card-info">
+    <span class="play-hover">
 
-<div class="card-title">
-${esc(m.title)}
-</div>
+      <i
+        data-lucide="play"
+        fill="currentColor"
+        width="18"
+      ></i>
 
-<div class="card-sub">
-${m.year} · ${esc(m.genre)}
-</div>
+    </span>
 
-</div>
+    <div class="card-info">
 
-</article>
-`;
+      <div class="card-title">
+        ${esc(m.title)}
+      </div>
 
+      <div class="card-sub">
+        ${m.year} · ${esc(m.genre)}
+      </div>
+
+    </div>
+
+  </article>
+
+  `;
 }
 
 
-/* SECTIONS */
+/* ==========================================================
+   RENDER SECTIONS
+   ========================================================== */
 
 function renderSections(){
 
-$("#sections").innerHTML = sections.map(([name,fn])=>{
+  $("#sections").innerHTML = sections
+    .map(([name,fn]) => {
 
-let list=movies.filter(fn);
+      const list = movies.filter(fn);
 
-if(!list.length)return "";
+      if(!list.length) return "";
 
-let id=name
-.toLowerCase()
-.replace(/[^a-z0-9]+/g,"-");
+      const id =
+        name
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g,"-");
 
-return `
+      return `
 
-<section class="section" id="${id}">
+      <section
+        class="section"
+        id="${id}"
+      >
 
-<div class="section-head">
+        <div class="section-head">
 
-<h2>
-${esc(name)}
-</h2>
+          <h2>${esc(name)}</h2>
 
-<a class="see-all" href="#${id}">
-See all
-</a>
+          <a
+            class="see-all"
+            href="#${id}"
+          >
+            See all
+          </a>
 
-</div>
+        </div>
 
-<div class="row-wrap">
+        <div class="row-wrap">
 
-<button class="row-arrow left">
-<i data-lucide="chevron-left"></i>
-</button>
+          <button class="row-arrow left">
 
-<div class="movie-row">
+            <i data-lucide="chevron-left"></i>
 
-${list.map(card).join("")}
+          </button>
 
-</div>
+          <div class="movie-row">
 
-<button class="row-arrow right">
-<i data-lucide="chevron-right"></i>
-</button>
+            ${list.map(card).join("")}
 
-</div>
+          </div>
 
-</section>
+          <button class="row-arrow right">
 
-`;
+            <i data-lucide="chevron-right"></i>
 
-}).join("");
+          </button>
 
+        </div>
 
-$$(".row-wrap").forEach(w=>{
+      </section>
 
-let r=w.querySelector(".movie-row");
+      `;
 
-w.querySelector(".left").onclick=()=>{
-
-r.scrollBy({
-left:-600,
-behavior:"smooth"
-});
-
-};
-
-w.querySelector(".right").onclick=()=>{
-
-r.scrollBy({
-left:600,
-behavior:"smooth"
-});
-
-};
-
-});
+    })
+    .join("");
 
 
-$$(".card").forEach(c=>{
+  $$(".row-wrap").forEach(w => {
 
-c.onclick=()=>openDetails(+c.dataset.id);
+    const r = w.querySelector(".movie-row");
 
-});
+    w.querySelector(".left").onclick =
+      () => r.scrollBy({
+        left:-600,
+        behavior:"smooth"
+      });
+
+    w.querySelector(".right").onclick =
+      () => r.scrollBy({
+        left:600,
+        behavior:"smooth"
+      });
+
+  });
 
 
-icons();
+  $$(".card").forEach(c => {
+
+    c.onclick =
+      () => openDetails(+c.dataset.id);
+
+  });
+
+
+  icons();
 
 }
 
 
-/* GENRES */
+/* ==========================================================
+   GENRES
+   ========================================================== */
 
 function renderGenres(){
 
-let genres=[
-...new Set(movies.map(m=>m.genre))
-];
+  const genres =
+    [...new Set(movies.map(m => m.genre))];
 
-$("#genreChips").innerHTML=
-
-genres.map(g=>`
-
-<button
-class="chip"
-data-genre="${esc(g)}">
-
-${esc(g)}
-
-</button>
-
-`).join("");
+  $("#genreChips").innerHTML =
+    genres
+    .map(g => `
+      <button
+        class="chip"
+        data-genre="${esc(g)}"
+      >
+        ${esc(g)}
+      </button>
+    `)
+    .join("");
 
 
-$$(".chip").forEach(c=>{
+  $$(".chip").forEach(c => {
 
-c.onclick=()=>{
+    c.onclick =
+      () =>
+        openGenre(
+          c.dataset.genre,
+          movies.filter(
+            m => m.genre === c.dataset.genre
+          )
+        );
 
-openGenre(
-c.dataset.genre,
-movies.filter(
-m=>m.genre===c.dataset.genre
-)
-);
-
-};
-
-});
+  });
 
 }
 
 
-/* HERO */
+/* ==========================================================
+   HERO
+   ========================================================== */
 
 function renderHero(){
 
-let list=movies.filter(m=>m.featured);
+  const list =
+    movies.filter(m => m.featured);
 
-let m=list[
-heroIndex%list.length
-]||movies[0];
-
-
-$("#heroBg").style.backgroundImage=
-`url("${m.backdrop||m.poster}")`;
+  const m =
+    list[heroIndex % list.length]
+    || movies[0];
 
 
-$("#heroBg").classList.remove("playing");
-
-void $("#heroBg").offsetWidth;
-
-$("#heroBg").classList.add("playing");
+  $("#heroBg").style.backgroundImage =
+    `url("${m.backdrop || m.poster}")`;
 
 
-$("#heroCopy").innerHTML=`
+  $("#heroBg").classList.remove("playing");
 
-<div class="eyebrow">
+  void $("#heroBg").offsetWidth;
 
-<span class="dot"></span>
-
-Featured premiere · ${m.year}
-
-</div>
-
-<h1>
-${esc(m.title)}
-</h1>
-
-<div class="meta">
-
-<span class="rating">
-★ ${m.rating}
-</span>
-
-<span>${m.year}</span>
-
-<span class="badge">
-${esc(m.genre)}
-</span>
-
-<span>
-${esc(m.duration)}
-</span>
-
-</div>
-
-<p>
-${esc(m.description)}
-</p>
-
-<div class="actions">
-
-<button
-class="btn btn-primary"
-id="heroPlay">
-
-<i
-data-lucide="play"
-fill="currentColor">
-</i>
-
-Play now
-
-</button>
-
-<button
-class="btn btn-dark"
-id="heroInfo">
-
-<i data-lucide="info"></i>
-
-More info
-
-</button>
-
-</div>
-
-`;
+  $("#heroBg").classList.add("playing");
 
 
-$("#heroPlay").onclick=()=>openPlayer(m.id);
+  $("#heroCopy").innerHTML = `
 
-$("#heroInfo").onclick=()=>openDetails(m.id);
+    <div class="eyebrow">
+
+      <span class="dot"></span>
+
+      Featured premiere · ${m.year}
+
+    </div>
+
+    <h1>
+      ${esc(m.title)}
+    </h1>
+
+    <div class="meta">
+
+      <span class="rating">
+        ★ ${m.rating}
+      </span>
+
+      <span>${m.year}</span>
+
+      <span class="badge">
+        ${esc(m.genre)}
+      </span>
+
+      <span>
+        ${esc(m.duration)}
+      </span>
+
+    </div>
+
+    <p>
+      ${esc(m.description)}
+    </p>
+
+    <div class="actions">
+
+      <button
+        class="btn btn-primary"
+        id="heroPlay"
+      >
+
+        <i
+          data-lucide="play"
+          fill="currentColor"
+        ></i>
+
+        Play now
+
+      </button>
+
+      <button
+        class="btn btn-dark"
+        id="heroInfo"
+      >
+
+        <i data-lucide="info"></i>
+
+        More info
+
+      </button>
+
+    </div>
+
+  `;
 
 
-$("#sliderDots").innerHTML=
+  $("#heroPlay").onclick =
+    () => openPlayer(m.id);
 
-list.map((_,i)=>`
-
-<button
-class="${i===heroIndex?"active":""}"
-data-i="${i}">
-</button>
-
-`).join("");
+  $("#heroInfo").onclick =
+    () => openDetails(m.id);
 
 
-$$("#sliderDots button").forEach(b=>{
-
-b.onclick=()=>{
-
-heroIndex=+b.dataset.i;
-
-renderHero();
-
-resetHero();
-
-};
-
-});
+  $("#sliderDots").innerHTML =
+    list
+    .map((_,i) => `
+      <button
+        class="${i === heroIndex ? "active" : ""}"
+        data-i="${i}"
+      ></button>
+    `)
+    .join("");
 
 
-icons();
+  $$("#sliderDots button").forEach(b => {
+
+    b.onclick = () => {
+
+      heroIndex = +b.dataset.i;
+
+      renderHero();
+
+      resetHero();
+
+    };
+
+  });
+
+
+  icons();
 
 }
 
 
 function resetHero(){
 
-clearTimeout(heroTimer);
+  clearTimeout(heroTimer);
 
-heroTimer=setTimeout(()=>{
+  heroTimer =
+    setTimeout(() => {
 
-let n=movies.filter(
-m=>m.featured
-).length;
+      const n =
+        movies.filter(m => m.featured).length;
 
-heroIndex=(heroIndex+1)%n;
+      heroIndex =
+        (heroIndex + 1) % n;
 
-renderHero();
+      renderHero();
 
-resetHero();
+      resetHero();
 
-},7000);
+    },7000);
 
 }
 
 
-/* DETAILS */
+/* ==========================================================
+   DETAILS
+   ========================================================== */
 
 function openDetails(id){
 
-currentMovie=movies.find(
-m=>m.id===id
-);
+  currentMovie =
+    movies.find(m => m.id === id);
 
-if(!currentMovie)return;
-
-
-$("#detailHero").style.backgroundImage=
-`url("${currentMovie.backdrop||currentMovie.poster}")`;
+  if(!currentMovie) return;
 
 
-$("#detailCopy").innerHTML=`
-
-<div class="eyebrow">
-
-<span class="dot"></span>
-
-${esc(currentMovie.type)}
-·
-${esc(currentMovie.provider||"MovieFlix")}
-
-</div>
-
-<h2>
-${esc(currentMovie.title)}
-</h2>
-
-<div class="meta">
-
-<span class="rating">
-★ ${currentMovie.rating}
-</span>
-
-<span>
-${currentMovie.year}
-</span>
-
-<span class="badge">
-${esc(currentMovie.genre)}
-</span>
-
-<span>
-${esc(currentMovie.duration)}
-</span>
-
-</div>
-
-`;
+  $("#detailHero").style.backgroundImage =
+    `url("${currentMovie.backdrop || currentMovie.poster}")`;
 
 
-$("#detailDescription").textContent=
-currentMovie.description;
+  $("#detailCopy").innerHTML = `
+
+    <div class="eyebrow">
+
+      <span class="dot"></span>
+
+      ${esc(currentMovie.type)}
+      ·
+      ${esc(currentMovie.provider || "MovieFlix")}
+
+    </div>
+
+    <h2>
+      ${esc(currentMovie.title)}
+    </h2>
+
+    <div class="meta">
+
+      <span class="rating">
+        ★ ${currentMovie.rating}
+      </span>
+
+      <span>
+        ${currentMovie.year}
+      </span>
+
+      <span class="badge">
+        ${esc(currentMovie.genre)}
+      </span>
+
+      <span>
+        ${esc(currentMovie.duration)}
+      </span>
+
+    </div>
+
+  `;
 
 
-$("#detailFacts").innerHTML=`
-
-<div>
-<b>Cast</b><br>
-${esc(currentMovie.cast||"—")}
-</div>
-
-<div>
-<b>Director</b><br>
-${esc(currentMovie.director||"—")}
-</div>
-
-<div>
-<b>Provider</b><br>
-${esc(currentMovie.provider||"MovieFlix")}
-</div>
-
-<div>
-<b>Audio</b><br>
-English · Hindi · Bengali
-</div>
-
-<div>
-<b>Subtitles</b><br>
-English · Bengali · Hindi
-</div>
-
-<div>
-<b>Quality</b><br>
-4K · 1080p · 720p
-</div>
-
-`;
+  $("#detailDescription").textContent =
+    currentMovie.description;
 
 
-$("#detailModal").classList.add("open");
+  $("#detailFacts").innerHTML = `
 
-document.body.style.overflow="hidden";
+    <div>
+      <b>Cast</b><br>
+      ${esc(currentMovie.cast || "—")}
+    </div>
 
-icons();
+    <div>
+      <b>Director</b><br>
+      ${esc(currentMovie.director || "—")}
+    </div>
+
+    <div>
+      <b>Provider</b><br>
+      ${esc(currentMovie.provider || "MovieFlix")}
+    </div>
+
+    <div>
+      <b>Audio</b><br>
+      English · Hindi · Bengali
+    </div>
+
+    <div>
+      <b>Subtitles</b><br>
+      English · Bengali · Hindi
+    </div>
+
+    <div>
+      <b>Quality</b><br>
+      4K · 1080p · 720p
+    </div>
+
+  `;
+
+
+  $("#detailModal").classList.add("open");
+
+  document.body.style.overflow = "hidden";
+
+  icons();
 
 }
 
 
 function closeDetails(){
 
-$("#detailModal").classList.remove("open");
+  $("#detailModal").classList.remove("open");
 
-document.body.style.overflow="";
+  document.body.style.overflow = "";
 
 }
 
 
-/* GENRE MODAL */
+/* ==========================================================
+   GENRE MODAL
+   ========================================================== */
 
 function openGenre(name,list){
 
-let o=document.createElement("div");
+  const o =
+    document.createElement("div");
 
-o.className="modal open";
-
-o.innerHTML=`
-
-<div
-class="detail"
-style="padding:28px">
-
-<button class="close">
-
-<i data-lucide="x"></i>
-
-</button>
-
-<h2 style="margin:0 0 18px">
-
-${esc(name)}
-
-</h2>
-
-<div
-class="movie-row"
-style="
-display:grid;
-grid-template-columns:
-repeat(auto-fill,minmax(150px,1fr));
-overflow:visible">
-
-${list.map(card).join("")}
-
-</div>
-
-</div>
-
-`;
+  o.className = "modal open";
 
 
-document.body.appendChild(o);
+  o.innerHTML = `
 
-document.body.style.overflow="hidden";
+    <div
+      class="detail"
+      style="padding:28px"
+    >
 
-icons();
+      <button class="close">
+
+        <i data-lucide="x"></i>
+
+      </button>
+
+      <h2 style="margin:0 0 18px">
+
+        ${esc(name)}
+
+      </h2>
+
+      <div
+        class="movie-row"
+        style="
+          display:grid;
+          grid-template-columns:
+          repeat(auto-fill,minmax(150px,1fr));
+          overflow:visible
+        "
+      >
+
+        ${list.map(card).join("")}
+
+      </div>
+
+    </div>
+
+  `;
 
 
-o.querySelector(".close").onclick=()=>{
+  document.body.appendChild(o);
 
-o.remove();
+  document.body.style.overflow = "hidden";
 
-document.body.style.overflow="";
+  icons();
+
+
+  o.querySelector(".close").onclick = () => {
+
+    o.remove();
+
+    document.body.style.overflow = "";
+
+  };
+
+
+  o.querySelectorAll(".card").forEach(c => {
+
+    c.onclick = () => {
+
+      const id = +c.dataset.id;
+
+      o.remove();
+
+      document.body.style.overflow = "";
+
+      openDetails(id);
+
+    };
+
+  });
+
+}
+
+
+/* ==========================================================
+   SEARCH
+   ========================================================== */
+
+$("#searchBtn").onclick = () => {
+
+  $("#searchWrap").classList.toggle("open");
+
+  if($("#searchWrap").classList.contains("open")){
+
+    $("#searchInput").focus();
+
+  }
 
 };
 
 
-o.querySelectorAll(".card").forEach(c=>{
+$("#searchInput").oninput = e => {
 
-c.onclick=()=>{
+  const q =
+    e.target.value
+    .trim()
+    .toLowerCase();
 
-o.remove();
 
-document.body.style.overflow="";
+  if(!q){
 
-openDetails(+c.dataset.id);
+    $("#searchResults")
+      .classList
+      .remove("show");
+
+    return;
+
+  }
+
+
+  const f =
+    movies
+    .filter(m =>
+      `${m.title}
+       ${m.genre}
+       ${m.type}
+       ${m.provider}`
+      .toLowerCase()
+      .includes(q)
+    )
+    .slice(0,8);
+
+
+  $("#searchResults").innerHTML =
+    f.length
+
+    ?
+
+    f.map(m => `
+
+      <div
+        class="result"
+        data-id="${m.id}"
+      >
+
+        <img
+          src="${m.poster}"
+          onerror="this.src='${FALLBACK}'"
+        >
+
+        <div>
+
+          <b>
+            ${esc(m.title)}
+          </b>
+
+          <small>
+            ${m.year}
+            ·
+            ${esc(m.type)}
+            ·
+            ${esc(m.provider)}
+            ·
+            ★ ${m.rating}
+          </small>
+
+        </div>
+
+      </div>
+
+    `).join("")
+
+    :
+
+    `<div class="empty">
+      No movies found
+    </div>`;
+
+
+  $("#searchResults")
+    .classList
+    .add("show");
+
+
+  $$(".result").forEach(r => {
+
+    r.onclick = () => {
+
+      openDetails(+r.dataset.id);
+
+      $("#searchResults")
+        .classList
+        .remove("show");
+
+    };
+
+  });
 
 };
+
+
+document.addEventListener("click",e => {
+
+  if(!e.target.closest(".search-wrap")){
+
+    $("#searchResults")
+      .classList
+      .remove("show");
+
+  }
 
 });
 
+
+$("#bellBtn").onclick =
+  () => toast("You're all caught up.");
+
+
+/* ==========================================================
+   DETAIL EVENTS
+   ========================================================== */
+
+$("#detailClose").onclick =
+  closeDetails;
+
+
+$("#detailModal").onclick = e => {
+
+  if(e.target === $("#detailModal")){
+
+    closeDetails();
+
+  }
+
+};
+
+
+$("#detailPlay").onclick = () => {
+
+  const id = currentMovie?.id;
+
+  closeDetails();
+
+  if(id){
+
+    openPlayer(id);
+
+  }
+
+};
+
+
+$("#detailList").onclick =
+  () => toast("Added to My List.");
+
+
+/* ==========================================================
+   PLAYER
+   ========================================================== */
+
+const video = $("#video");
+
+const embedFrame = $("#embedFrame");
+
+const overlay = $("#playerOverlay");
+
+const placeholder = $("#playerPlaceholder");
+
+const playerMessage = $("#playerMessage");
+
+
+function fmt(s){
+
+  if(!isFinite(s)) return "0:00";
+
+  return `${Math.floor(s/60)}:${String(
+    Math.floor(s%60)
+  ).padStart(2,"0")}`;
+
 }
 
 
-/* SEARCH */
+function updateIcons(){
 
-$("#searchBtn").onclick=()=>{
-
-$("#searchWrap")
-.classList.toggle("open");
-
-if(
-$("#searchWrap")
-.classList.contains("open")
-){
-
-$("#searchInput").focus();
-
-}
-
-};
+  const p =
+    video.paused
+    ? "play"
+    : "pause";
 
 
-$("#searchInput").oninput=e=>{
-
-let q=e.target.value
-.trim()
-.toLowerCase();
+  $("#playBtn").innerHTML =
+    `<i data-lucide="${p}"></i>`;
 
 
-if(!q){
+  $("#centerPlay").innerHTML =
+    `<i data-lucide="${p}"
+      ${video.paused ? "fill='currentColor'" : ""}
+    ></i>`;
 
-$("#searchResults")
-.classList.remove("show");
 
-return;
+  icons();
 
 }
 
 
-let f=movies.filter(m=>
+function showControls(){
 
-`${m.title}
-${m.genre}
-${m.type}
-${m.provider}`
-.toLowerCase()
-.includes(q)
+  overlay.classList.remove("hide");
 
-).slice(0,8);
+  clearTimeout(hideTimer);
 
 
-$("#searchResults").innerHTML=
+  if(!video.paused){
 
-f.length
+    hideTimer =
+      setTimeout(
+        () => overlay.classList.add("hide"),
+        3000
+      );
 
-?
-
-f.map(m=>`
-
-<div
-class="result"
-data-id="${m.id}">
-
-<img
-src="${m.poster}"
-onerror="this.src='${FALLBACK}'">
-
-<div>
-
-<b>
-${esc(m.title)}
-</b>
-
-<small>
-${m.year}
-·
-${esc(m.type)}
-·
-${esc(m.provider)}
-·
-★ ${m.rating}
-</small>
-
-</div>
-
-</div>
-
-`).join("")
-
-:
-
-`<div class="empty">
-No movies found
-</div>`;
-
-
-$("#searchResults")
-.classList.add("show");
-
-
-$$(".result").forEach(r=>{
-
-r.onclick=()=>{
-
-openDetails(+r.dataset.id);
-
-$("#searchResults")
-.classList.remove("show");
-
-};
-
-});
-
-};
-
-
-document.addEventListener("click",e=>{
-
-if(!e.target.closest(".search-wrap")){
-
-$("#searchResults")
-.classList.remove("show");
+  }
 
 }
 
-});
+
+/* ==========================================================
+   OPEN PLAYER
+   ========================================================== */
+
+function openPlayer(id){
+
+  currentMovie =
+    movies.find(m => m.id === id);
 
 
-/* BUTTONS */
+  if(!currentMovie){
 
-$("#bellBtn").onclick=()=>{
+    toast("Movie not found.");
 
-toast("You're all caught up.");
+    return;
 
-};
-
-
-$("#detailClose").onclick=closeDetails;
+  }
 
 
-$("#detailModal").onclick=e=>{
+  $("#watchTitle").textContent =
+    currentMovie.title;
 
-if(e.target===$("#detailModal")){
 
-closeDetails();
+  $("#watchMeta").textContent =
+    `${currentMovie.year}
+     · ${currentMovie.genre}
+     · ${currentMovie.provider || "MovieFlix"}
+     · ★ ${currentMovie.rating}`;
+
+
+  $("#watch").classList.add("open");
+
+  document.body.style.overflow = "hidden";
+
+
+  video.pause();
+
+  video.removeAttribute("src");
+
+  video.load();
+
+
+  embedFrame.src = "about:blank";
+
+
+  video.style.display = "none";
+
+  embedFrame.style.display = "none";
+
+  placeholder.classList.remove("hidden");
+
+
+  /* Authorized iframe */
+
+  if(currentMovie.embed){
+
+    placeholder.classList.remove("hidden");
+
+    playerMessage.textContent =
+      "Loading authorized player...";
+
+    embedFrame.style.display = "block";
+
+    embedFrame.onload = () => {
+
+      placeholder.classList.add("hidden");
+
+    };
+
+    embedFrame.src =
+      currentMovie.embed;
+
+    return;
+
+  }
+
+
+  /* Authorized direct video */
+
+  if(currentMovie.video){
+
+    placeholder.classList.add("hidden");
+
+    video.style.display = "block";
+
+    video.src =
+      currentMovie.video;
+
+    video.load();
+
+    video.play().catch(() => {
+
+      toast("Press Play to start the video.");
+
+    });
+
+    updateIcons();
+
+    showControls();
+
+    return;
+
+  }
+
+
+  /* No source */
+
+  playerMessage.textContent =
+    "Add your authorized MP4, HLS, or embed URL in this movie's data.";
+
+  placeholder.classList.remove("hidden");
+
+  updateIcons();
 
 }
 
+
+/* ==========================================================
+   CLOSE PLAYER
+   ========================================================== */
+
+function closePlayer(){
+
+  video.pause();
+
+  video.removeAttribute("src");
+
+  video.load();
+
+  embedFrame.src = "about:blank";
+
+  $("#watch").classList.remove("open");
+
+  document.body.style.overflow = "";
+
+}
+
+
+/* ==========================================================
+   VIDEO CONTROLS
+   ========================================================== */
+
+function togglePlay(){
+
+  if(video.style.display === "none"){
+
+    toast("This player uses its own controls.");
+
+    return;
+
+  }
+
+
+  if(video.paused){
+
+    video.play();
+
+  }else{
+
+    video.pause();
+
+  }
+
+}
+
+
+$("#closeWatch").onclick =
+  closePlayer;
+
+
+$("#playBtn").onclick =
+  togglePlay;
+
+
+$("#centerPlay").onclick =
+  togglePlay;
+
+
+$("#back10").onclick = () => {
+
+  if(video.style.display === "none") return;
+
+  video.currentTime =
+    Math.max(
+      0,
+      video.currentTime - 10
+    );
+
 };
 
 
-$("#detailPlay").onclick=()=>{
+$("#forward10").onclick = () => {
 
-closeDetails();
+  if(video.style.display === "none") return;
 
-openPlayer(
-currentMovie?.id
-);
+  video.currentTime =
+    Math.min(
+      video.duration || Infinity,
+      video.currentTime + 10
+    );
 
 };
 
 
-$("#detailList").onclick=()=>{
+video.onplay =
+  updateIcons;
 
-toast("Added to My List.");
+
+video.onpause =
+  updateIcons;
+
+
+video.ontimeupdate = () => {
+
+  if(video.style.display === "none") return;
+
+
+  $("#progress").value =
+    video.duration
+    ?
+    video.currentTime /
+    video.duration * 100
+    :
+    0;
+
+
+  $("#time").textContent =
+    `${fmt(video.currentTime)}
+     / ${fmt(video.duration)}`;
+
+};
+
+
+$("#progress").oninput = e => {
+
+  if(video.style.display === "none") return;
+
+  if(video.duration){
+
+    video.currentTime =
+      e.target.value /
+      100 *
+      video.duration;
+
+  }
+
+};
+
+
+$("#muteBtn").onclick = () => {
+
+  if(video.style.display === "none") return;
+
+  video.muted =
+    !video.muted;
+
+
+  $("#muteBtn").innerHTML =
+    `<i data-lucide="${
+      video.muted
+      ? "volume-x"
+      : "volume-2"
+    }"></i>`;
+
+  icons();
+
+};
+
+
+$("#volume").oninput = e => {
+
+  if(video.style.display === "none") return;
+
+  video.volume =
+    +e.target.value;
+
+  video.muted =
+    video.volume === 0;
 
 };
 
 
 /* ==========================================================
-   AUTOEMBED PLAYER
+   SPEED
    ========================================================== */
 
-function getAutoEmbedUrl(movie){
-
-if(!movie || !movie.autoEmbedId){
-
-return null;
-
-}
+$("#speedBtn").onclick =
+  () =>
+    $("#speedMenu")
+    .classList
+    .toggle("show");
 
 
-/*
-  Movies:
-  https://player.autoembed.app/embed/movie/ID
+$$("#speedMenu button")
+.forEach(b => {
 
-  TV:
-  https://player.autoembed.app/embed/tv/ID
-*/
+  b.onclick = () => {
 
-const type =
-movie.mediaType==="tv"
-? "tv"
-: "movie";
+    if(video.style.display === "none") return;
 
+    video.playbackRate =
+      +b.dataset.speed;
 
-return `https://player.autoembed.app/embed/${type}/${encodeURIComponent(movie.autoEmbedId)}`;
+    $("#speedMenu")
+      .classList
+      .remove("show");
 
-}
+    toast(
+      `Playback ${b.textContent}`
+    );
 
+  };
 
-function openPlayer(id){
-
-currentMovie=movies.find(
-m=>m.id===id
-);
-
-if(!currentMovie)return;
+});
 
 
-const playerUrl=
-getAutoEmbedUrl(currentMovie);
+/* ==========================================================
+   FULLSCREEN
+   ========================================================== */
 
+$("#watchFullscreen").onclick =
+async () => {
 
-if(!playerUrl){
+  try{
 
-toast(
-"AutoEmbed ID is missing for this title."
-);
+    if(!document.fullscreenElement){
 
-return;
+      await $("#watch")
+        .requestFullscreen();
 
-}
+    }else{
 
+      await document.exitFullscreen();
 
-$("#watchTitle").textContent=
-currentMovie.title;
+    }
 
+  }catch(e){
 
-$("#watchMeta").textContent=
-`${currentMovie.year} · ${currentMovie.genre} · ${currentMovie.provider||"MovieFlix"} · ★ ${currentMovie.rating}`;
+    toast(
+      "Fullscreen is not available."
+    );
 
-
-/*
-   Load AutoEmbed inside iframe.
-*/
-
-const iframe=
-$("#autoEmbedPlayer");
-
-
-iframe.src="about:blank";
-
-
-setTimeout(()=>{
-
-iframe.src=playerUrl;
-
-},50);
-
-
-$("#watch").classList.add("open");
-
-document.body.style.overflow="hidden";
-
-}
-
-
-function closePlayer(){
-
-const iframe=
-$("#autoEmbedPlayer");
-
-
-/*
-   Stop the embedded player when leaving.
-*/
-
-iframe.src="about:blank";
-
-
-$("#watch").classList.remove("open");
-
-document.body.style.overflow="";
-
-}
-
-
-$("#closeWatch").onclick=
-closePlayer;
-
-
-$("#watchInfo").onclick=()=>{
-
-if(!currentMovie)return;
-
-toast(
-`${currentMovie.title} · AutoEmbed player`
-);
+  }
 
 };
 
 
-/*
-   ESC = close player
-*/
+$("#fullscreenBtn").onclick =
+async () => {
 
-document.addEventListener(
-"keydown",
-e=>{
+  try{
 
-if(
-e.key==="Escape" &&
-$("#watch").classList.contains("open")
-){
+    if(!document.fullscreenElement){
 
-closePlayer();
+      await $("#watch")
+        .requestFullscreen();
 
-}
+    }else{
+
+      await document.exitFullscreen();
+
+    }
+
+  }catch(e){
+
+    toast(
+      "Fullscreen is not available."
+    );
+
+  }
+
+};
+
+
+/* ==========================================================
+   PLAYER MOUSE
+   ========================================================== */
+
+$("#playerStage").onmousemove =
+  showControls;
+
+
+/* ==========================================================
+   KEYBOARD
+   ========================================================== */
+
+document.addEventListener("keydown",e => {
+
+  if(!$("#watch").classList.contains("open"))
+    return;
+
+
+  if(e.code === "Space"){
+
+    e.preventDefault();
+
+    togglePlay();
+
+  }
+
+
+  if(
+    e.key === "ArrowLeft" &&
+    video.style.display !== "none"
+  ){
+
+    video.currentTime =
+      Math.max(
+        0,
+        video.currentTime - 10
+      );
+
+  }
+
+
+  if(
+    e.key === "ArrowRight" &&
+    video.style.display !== "none"
+  ){
+
+    video.currentTime =
+      Math.min(
+        video.duration || Infinity,
+        video.currentTime + 10
+      );
+
+  }
+
+
+  if(
+    e.key.toLowerCase() === "m" &&
+    video.style.display !== "none"
+  ){
+
+    $("#muteBtn").click();
+
+  }
+
+
+  if(e.key.toLowerCase() === "f"){
+
+    $("#watchFullscreen").click();
+
+  }
+
+
+  if(e.key === "Escape"){
+
+    closePlayer();
+
+  }
 
 });
 
 
-/*
+/* ==========================================================
+   CLOSE MENUS
+   ========================================================== */
+
+document.addEventListener("click",e => {
+
+  $$(".menu-pop").forEach(m => {
+
+    if(!e.target.closest(".menu-holder")){
+
+      m.classList.remove("show");
+
+    }
+
+  });
+
+});
+
+
+/* ==========================================================
    HEADER SCROLL
-*/
+   ========================================================== */
 
-window.addEventListener(
-"scroll",
-()=>{
+window.addEventListener("scroll",() => {
 
-$("#header")
-.classList.toggle(
-"scrolled",
-scrollY>20
-);
+  $("#header")
+    .classList
+    .toggle(
+      "scrolled",
+      scrollY > 20
+    );
 
 });
 
 
-/*
-   INITIALIZE
-*/
+/* ==========================================================
+   START
+   ========================================================== */
 
 renderSections();
 
